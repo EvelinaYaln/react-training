@@ -18,5 +18,13 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      '@typescript-eslint/no-unused-vars': [
+        'error', // или 'warn' – уровень предупреждения
+        {
+          argsIgnorePattern: '^_', // игнорировать параметры, начинающиеся с _
+        },
+      ],
+    },
   },
 ])
