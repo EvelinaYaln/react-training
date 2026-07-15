@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { UserInfo } from './UserInfo'
 
 type User = {
   name: string
@@ -6,6 +7,7 @@ type User = {
   isActive: boolean
 }
 export const UserProfile = () => {
+  const [count, setCount] = useState<number>(0)
   const [user, setUser] = useState<User>({
     name: 'Иван',
     age: 25,
@@ -27,19 +29,21 @@ export const UserProfile = () => {
   const handleChangeActivity = () => {
     setUser((user) => ({ ...user, isActive: !user.isActive }))
   }
-  const activity = user.isActive
-    ? 'Пользователь активен'
-    : 'Пользователь неактивен'
+
+  const handleIncrementCounter = () => {
+    setCount((prevCount) => prevCount + 1)
+  }
+
   return (
     <div style={{ width: '300px' }}>
       <p style={{ fontWeight: 'bold' }}>Профиль пользователя</p>
-      <p>Имя: {user.name}</p>
-      <p>Возраст: {user.age}</p>
-
-      <p>Статус: {activity}</p>
+      <UserInfo user={user} />
       <button onClick={handleChangeName}>Сменить имя</button>
       <button onClick={handleIncrementAge}>Увеличить возраст</button>
       <button onClick={handleChangeActivity}>Переключить активность</button>
+
+      <button onClick={handleIncrementCounter}>Counter</button>
+      {count}
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { TasksItem } from './TaskItem'
 
 const NewTasksList = [
   'Отдохнуть',
@@ -30,7 +31,7 @@ export const TasksList = () => {
       <p style={{ fontWeight: 'bold' }}>Список задач</p>
       <ul>
         {tasks.map((task, i) => (
-          <li key={i}> {task}</li>
+          <TasksItem task={task} key={i} />
         ))}
       </ul>
       <button onClick={handleAddNewTask}>Добавить задачу</button>
