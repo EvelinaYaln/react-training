@@ -1,8 +1,8 @@
 import { ThemeProvider } from 'styled-components'
 import { ThemeContext } from './ThemeContext'
 import { useState, type FC, type ReactNode } from 'react'
-import type { ThemeType } from './types'
-import { darkTheme, lightTheme } from './themes'
+import type { ThemeType } from '../types'
+import { darkTheme, lightTheme } from '../themes'
 
 interface ProviderProps {
   children: ReactNode
@@ -17,7 +17,7 @@ export const CustomThemeProvider: FC<ProviderProps> = ({ children }) => {
   const currentThemeObj = theme === 'light' ? lightTheme : darkTheme
 
   return (
-    <ThemeContext value={toggleTheme}>
+    <ThemeContext value={{ toggleTheme, theme }}>
       <ThemeProvider theme={{ ...currentThemeObj, theme: theme }}>
         {children}
       </ThemeProvider>

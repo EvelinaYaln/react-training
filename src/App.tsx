@@ -1,17 +1,23 @@
-import { ThemeSwitcher } from './components/ThemeSwitcher'
-import { CustomThemeProvider } from './CustomThemeProvider'
+import { ControlsPanel } from './components/ControlsPanel'
+import { Header } from './components/Header'
+import { UserProfie } from './components/UserProfile'
+
+import { CustomThemeProvider } from './context/CustomThemeProvider'
+import { LanguageProvider } from './context/LanguageProvider'
 import { GlobalStyles } from './GlobalStyles'
-import { PageWrapper, Subtitle, Title } from './styles'
+import { PageWrapper } from './styles'
 
 function App() {
   return (
     <CustomThemeProvider>
-      <GlobalStyles />
-      <PageWrapper>
-        <Title>Light / Dark</Title>
-        <Subtitle>Toggle light or dark to customize your interface</Subtitle>
-        <ThemeSwitcher />
-      </PageWrapper>
+      <LanguageProvider>
+        <GlobalStyles />
+        <PageWrapper>
+          <Header />
+          <UserProfie />
+          <ControlsPanel />
+        </PageWrapper>
+      </LanguageProvider>
     </CustomThemeProvider>
   )
 }
