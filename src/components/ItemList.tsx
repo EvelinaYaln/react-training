@@ -29,3 +29,4 @@ export const ItemList: FC<Props> = memo(({ itemList, search }) => {
     </ul>
   )
 })
+ItemList.displayName = 'ItemList'

@@ -15,3 +15,4 @@ export const SearchInput: FC<Props> = memo(({ handleChange, search }) => {
     </div>
   )
 })
+SearchInput.displayName = 'SearchInput'

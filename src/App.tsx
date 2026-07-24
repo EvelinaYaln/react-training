@@ -3,7 +3,11 @@ import { CounterButton } from './components/CounterButton'
 import { SearchInput } from './components/SearchInput'
 import { ItemList } from './components/ItemList'
 import { mockItems } from './constants'
+import { withRenderTracker } from './withRenderTracker'
 
+const CounterButtonWithTracker = withRenderTracker(CounterButton)
+const SearchInputWithTracker = withRenderTracker(SearchInput)
+const ItemListWithTracker = withRenderTracker(ItemList)
 function App() {
   const [count, setCount] = useState<number>(0)
   const [search, setSearch] = useState<string>('')
@@ -19,9 +23,9 @@ function App() {
   return (
     <>
       {count}
-      <CounterButton handleIncrement={handleIncrement} />
-      <SearchInput handleChange={handleChange} search={search} />
-      <ItemList itemList={mockItems} search={search} />
+      <CounterButtonWithTracker handleIncrement={handleIncrement} />
+      <SearchInputWithTracker handleChange={handleChange} search={search} />
+      <ItemListWithTracker itemList={mockItems} search={search} />
     </>
   )
 }

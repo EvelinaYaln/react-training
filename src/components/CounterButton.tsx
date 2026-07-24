@@ -3,6 +3,7 @@ import { memo, type FC } from 'react'
 type Props = {
   handleIncrement: () => void
 }
+
 export const CounterButton: FC<Props> = memo(({ handleIncrement }) => {
   return (
     <>
@@ -10,3 +11,4 @@ export const CounterButton: FC<Props> = memo(({ handleIncrement }) => {
     </>
   )
 })
+CounterButton.displayName = 'CounterButton'
